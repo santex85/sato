@@ -404,16 +404,16 @@ hitVisit();
   var sid = ""; try { sid = sessionStorage.getItem("sid") || ""; } catch (e) {}
   if (!/^[\w-]{8,64}$/.test(sid)) { sid = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + String(Date.now())).replace(/[^\w-]/g, "").slice(0, 40); if (sid.length < 8) sid += "00000000"; try { sessionStorage.setItem("sid", sid); } catch (e) {} }
   function add(cls, text) { var d = document.createElement("div"); d.className = "m " + cls; d.textContent = text; box.appendChild(d); box.scrollTop = box.scrollHeight; return d; }
-  var busy = false, asked = false;
+  var busy = false, asked = false, hist = [];   // 29.11: the page keeps the conversation and sends the last turns; the server stores nothing
   function ask(q) {
     q = (q || "").trim(); if (!q || busy) return; busy = true; btn.disabled = true; chips.style.display = "none";
     if (!asked) { asked = true; hit("demo"); }
     add("g", q); inp.value = ""; var t = add("b typing", "…");
     var lang = document.documentElement.lang || "en";
     var err = function () { return (I18N[lang] || I18N.en).chat_err; };
-    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hotel: "sato-demo", room: "web", sid: sid, text: q, lang: lang }) })
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hotel: "sato-demo", room: "web", sid: sid, text: q, lang: lang, history: hist.slice(-8) }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) { t.className = "m b"; t.textContent = (j && j.reply) || err(); })
+      .then(function (j) { t.className = "m b"; t.textContent = (j && j.reply) || err(); if (j && j.reply) { hist.push({ role: "user", content: q }, { role: "assistant", content: j.reply }); hist = hist.slice(-8); } })
       .catch(function () { t.className = "m b"; t.textContent = err(); })
       .then(function () { busy = false; btn.disabled = false; box.scrollTop = box.scrollHeight; });
   }
