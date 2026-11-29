@@ -156,3 +156,4 @@ footer .ver{font-family:var(--font-mono)}
 .doc-card{background:var(--sato-mist);border-radius:var(--radius-lg);padding:6px 22px 24px}
 .doc ul{padding-left:20px}
 .doc li{margin:4px 0}
+.mnote{margin:28px 0 0;max-width:62ch;font:400 14px/1.5 var(--font-body,Inter,sans-serif);color:var(--sato-mist)}
