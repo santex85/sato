@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="Sato AI Studio">
+  <rect x="8" y="8" width="134" height="134" rx="38" fill="#F6EFE3"/>
+  <path d="M36 98c14-30 28-36 40-22s24 6 38-24" fill="none" stroke="#0F4C5C" stroke-width="11" stroke-linecap="round"/>
+  <path d="M36 112c14-30 28-36 40-22s24 6 38-24" fill="none" stroke="#E36F4C" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 128l-8 14 20-10z" fill="#F6EFE3"/>
+</svg>

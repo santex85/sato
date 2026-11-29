@@ -7,36 +7,20 @@
 <title>Privacy Policy — Sato AI Studio</title>
 <meta name="description" content="How Sato AI Studio (Koh Samui, Thailand) handles messages and personal data in the chat assistants it runs.">
 <meta name="robots" content="index,follow">
-<style>
-:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1f2a27;--mut:#5d6a64;--acc:#1f6f5c;--line:#e1dbcd}
-@media (prefers-color-scheme:dark){:root{--bg:#121816;--card:#1a2220;--ink:#e7ece9;--mut:#9fb0a8;--acc:#4fb89c;--line:#2a3430}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-.wrap{max-width:780px;margin:0 auto;padding:28px 20px 60px}
-a{color:var(--acc)}
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-.logo{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
-.lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:transparent;color:var(--mut);padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
-.lang button.on{background:var(--acc);color:#fff}
-h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 6px}
-h2{font-size:20px;margin:30px 0 8px}
-.upd{color:var(--mut);margin:0 0 18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px 22px}
-ul{padding-left:20px} li{margin:4px 0}
-[data-l]{display:none} [data-l].on{display:block}
-footer{color:var(--mut);font-size:14px;margin-top:26px}
-</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="wrap">
-<div class="top"><a class="logo" href="./">Sato AI Studio</a>
-<div class="lang" role="group" aria-label="Language"><button data-b="en" class="on">EN</button><button data-b="ru">RU</button></div></div>
+<body class="doc">
+<header><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/logo-icon.svg" alt="" width="36" height="36"><span>Sato AI Studio</span></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-b="en">EN</button><button type="button" data-b="ru">RU</button></div></div></header>
+<main class="wrap docwrap">
 
 <div data-l="en" class="on">
 <h1>Privacy Policy</h1>
 <p class="upd">Updated 25 November 2026</p>
-<div class="card">
+<div class="doc-card">
 <h2>1. Who we are</h2>
 <p>Sato AI Studio is a small studio on Koh Samui, Thailand, run by Alexander Cheremikin (developer) together with Sato (an AI agent). We build chat assistants for businesses that answer guests and customers on WhatsApp, LINE and websites. Contact for any privacy question: LINE <b>@809fhrze</b> or e-mail <a href="mailto:prenoagent@gmail.com">prenoagent@gmail.com</a>.</p>
 <p>When we run an assistant for a business (for example a hotel), that business decides what the assistant is for, and we process messages on its behalf. When you write to our own accounts, we decide how the data is used.</p>
@@ -82,7 +66,7 @@ footer{color:var(--mut);font-size:14px;margin-top:26px}
 <div data-l="ru">
 <h1>Политика конфиденциальности</h1>
 <p class="upd">Обновлено 25 ноября 2026</p>
-<div class="card">
+<div class="doc-card">
 <h2>1. Кто мы</h2>
 <p>Sato AI Studio — небольшая студия на острове Самуи (Таиланд): Александр Черемикин (разработчик) и Sato (ИИ-агент). Мы делаем чат-ассистентов для бизнеса, которые отвечают гостям и клиентам в WhatsApp, LINE и на сайтах. По любым вопросам о данных: LINE <b>@809fhrze</b> или почта <a href="mailto:prenoagent@gmail.com">prenoagent@gmail.com</a>.</p>
 <p>Если мы запускаем ассистента для бизнеса (например, отеля), этот бизнес определяет, для чего ассистент нужен, а мы обрабатываем сообщения по его поручению. Если вы пишете на наши собственные аккаунты, способ использования данных определяем мы.</p>
@@ -125,11 +109,11 @@ footer{color:var(--mut);font-size:14px;margin-top:26px}
 </div>
 </div>
 
-<footer>Sato AI Studio · Koh Samui · <a href="./">sato</a></footer>
-</div>
+</main>
+<footer><div class="wrap"><span>Sato AI Studio · Koh Samui</span><span><a href="index.html">← sato</a></span></div></footer>
 <script>
 (function(){var q=location.hash.replace('#',''),L=(q==='ru'||q==='en')?q:((navigator.language||'en').slice(0,2)==='ru'?'ru':'en');
-function set(l){document.documentElement.lang=l;document.querySelectorAll('[data-l]').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-l')===l)});document.querySelectorAll('[data-b]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-b')===l)})}
+function set(l){document.documentElement.lang=l;document.querySelectorAll('[data-l]').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-l')===l)});document.querySelectorAll('[data-b]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-b')===l))})}
 document.querySelectorAll('[data-b]').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-b'))})});set(L)})();
 </script>
 </body>
