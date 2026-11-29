@@ -355,6 +355,48 @@ setLang(start);
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 })();
 
+// счётчик посещений (A055): без cookie, без IP, без идентификации; уходят только тип события, язык и хост источника.
+// Не шлём ничего, если включён Do Not Track или Global Privacy Control. Любая ошибка молча игнорируется.
+/* hit:begin */
+var HIT_URL = "https://sato-hotel.santex85.workers.dev/api/hit";
+function hitOff() {
+  try {
+    return navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.msDoNotTrack === "1" || navigator.globalPrivacyControl === true;
+  } catch (e) { return false; }
+}
+function hit(ev, ref) {
+  try {
+    if (hitOff()) return;
+    var msg = { e: ev, lang: document.documentElement.lang || "en" };
+    if (ref) msg.ref = ref;
+    var body = JSON.stringify(msg);
+    if (navigator.sendBeacon && navigator.sendBeacon(HIT_URL, body)) return;
+    fetch(HIT_URL, { method: "POST", body: body, keepalive: true }).catch(function () {});
+  } catch (e) { /* счётчик не должен ломать сайт */ }
+}
+function hitVisit() {
+  try {
+    var seen = false;
+    try { seen = sessionStorage.getItem("hv") === "1"; if (!seen) sessionStorage.setItem("hv", "1"); } catch (e) { seen = false; }
+    if (seen) return;
+    var ref = "";
+    try { if (document.referrer) { ref = new URL(document.referrer).hostname.replace(/^www\./, ""); if (ref === location.hostname) ref = ""; } } catch (e) { ref = ""; }
+    hit("visit", ref);
+  } catch (e) { /* молча */ }
+}
+/* hit:end */
+hitVisit();
+(function () {
+  try {
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var h = a.getAttribute("href") || "";
+      if (/^https:\/\/wa\.me\//.test(h)) a.addEventListener("click", function () { hit("wa"); });
+      else if (/^https:\/\/line\.me\//.test(h)) a.addEventListener("click", function () { hit("line"); });
+      else if (/^mailto:/.test(h)) a.addEventListener("click", function () { hit("mail"); });
+    });
+  } catch (e) { /* молча */ }
+})();
+
 // живой демо-чат: вопросы уходят в Cloudflare Worker (отель sato-demo), переписка не сохраняется
 (function () {
   var API = "https://sato-hotel.santex85.workers.dev/api/chat", box = document.getElementById("msgs"), form = document.getElementById("cform"), inp = document.getElementById("cin"), btn = document.getElementById("csend"), chips = document.getElementById("chips");
@@ -362,9 +404,10 @@ setLang(start);
   var sid = ""; try { sid = sessionStorage.getItem("sid") || ""; } catch (e) {}
   if (!/^[\w-]{8,64}$/.test(sid)) { sid = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + String(Date.now())).replace(/[^\w-]/g, "").slice(0, 40); if (sid.length < 8) sid += "00000000"; try { sessionStorage.setItem("sid", sid); } catch (e) {} }
   function add(cls, text) { var d = document.createElement("div"); d.className = "m " + cls; d.textContent = text; box.appendChild(d); box.scrollTop = box.scrollHeight; return d; }
-  var busy = false;
+  var busy = false, asked = false;
   function ask(q) {
     q = (q || "").trim(); if (!q || busy) return; busy = true; btn.disabled = true; chips.style.display = "none";
+    if (!asked) { asked = true; hit("demo"); }
     add("g", q); inp.value = ""; var t = add("b typing", "…");
     var lang = document.documentElement.lang || "en";
     var err = function () { return (I18N[lang] || I18N.en).chat_err; };
