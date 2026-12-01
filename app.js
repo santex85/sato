@@ -99,7 +99,23 @@ const I18N = {
   "c_mail": "Email",
   "foot_ai": "Replies in the demo chat are written by AI.",
   "foot_privacy": "Privacy policy",
-  "foot_ver": "Site version 1.0 · built 29.11.2026"
+  "foot_ver": "Site version 1.0 · built 29.11.2026",
+  "hero_clock": "WhatsApp · LINE · website",
+  "have_note": "No paying clients yet; we show a working demo instead.",
+  "hero_clock_cap": "02:14 at night: a guest writes, the assistant answers",
+  "demo_cap": "Demo chat: this is how the assistant would answer your guests.",
+  "look_eyebrow": "What it looks like",
+  "look_title": "A guest asks. The assistant answers from your facts.",
+  "svc_eyebrow": "Services and prices",
+  "svc_tag": "MAIN PRODUCT",
+  "honest_title": "What we have.",
+  "have_title": "We have",
+  "have1_t": "A working demo chat you can try right now",
+  "have2_t": "Replies in English, Thai and Russian",
+  "have4_t": "A person for booking and payment",
+  "have4_s": "AI writes, people confirm.",
+  "have5_t": "A full refund during the 14-day pilot",
+  "contact_h2": "Morning starts here."
 },
 // RU
 "ru": {
@@ -197,7 +213,23 @@ const I18N = {
   "c_mail": "Почта",
   "foot_ai": "Ответы чата-демо пишет ИИ.",
   "foot_privacy": "Политика конфиденциальности",
-  "foot_ver": "Версия сайта 1.0 · сборка 29.11.2026"
+  "foot_ver": "Версия сайта 1.0 · сборка 29.11.2026",
+  "hero_clock": "WhatsApp · LINE · сайт",
+  "have_note": "Платных клиентов пока нет, вместо этого показываем рабочую демонстрацию.",
+  "hero_clock_cap": "02:14 ночи: гость пишет, помощник отвечает",
+  "demo_cap": "Демо-чат: так помощник ответил бы вашим гостям.",
+  "look_eyebrow": "Как это выглядит",
+  "look_title": "Гость спрашивает. Помощник отвечает по вашим фактам.",
+  "svc_eyebrow": "Услуги и цены",
+  "svc_tag": "ГЛАВНЫЙ ПРОДУКТ",
+  "honest_title": "Что у нас есть.",
+  "have_title": "У нас есть",
+  "have1_t": "Рабочий демо-чат, который можно попробовать прямо сейчас",
+  "have2_t": "Ответы на английском, тайском и русском",
+  "have4_t": "Человек для брони и оплаты",
+  "have4_s": "Пишет ИИ, подтверждают люди.",
+  "have5_t": "Полный возврат денег в течение 14 дней пилота",
+  "contact_h2": "Утро начинается здесь."
 },
 // TH: заполнит Сато через Typhoon. Пока копия EN; тайский оставлен только там, где английский исходник не менялся с одобренного текущего сайта.
 "th": {
@@ -295,7 +327,23 @@ const I18N = {
   "c_mail": "อีเมล",
   "foot_ai": "การตอบกลับในแชทตัวอย่างถูกเขียนโดย AI",
   "foot_privacy": "นโยบายความเป็นส่วนตัว",
-  "foot_ver": "เวอร์ชันไซต์ 1.0 · สร้างเมื่อ 29.11.2026"
+  "foot_ver": "เวอร์ชันไซต์ 1.0 · สร้างเมื่อ 29.11.2026",
+  "hero_clock": "WhatsApp, LINE และเว็บไซต์",
+  "have_note": "ยังไม่มีลูกค้าจ่ายเงินเลย; เราแสดงตัวอย่างการใช้งานแทนครับ",
+  "hero_clock_cap": "เวลา 02.14 น. แขกคนหนึ่งเขียนข้อความ และผู้ช่วย AI ก็ตอบกลับ",
+  "demo_cap": "แชทตัวอย่าง: นี่คือวิธีที่ผู้ช่วย AI จะตอบคำถามแขกของคุณ",
+  "look_eyebrow": "ดูการทำงานจริงได้เลย",
+  "look_title": "แขกถาม ผู้ช่วยตอบจากข้อมูลของคุณ",
+  "svc_eyebrow": "บริการและราคา",
+  "svc_tag": "สินค้าหลัก",
+  "honest_title": "สิ่งที่เรามี",
+  "have_title": "สิ่งที่เรามี",
+  "have1_t": "ตัวอย่างการพูดคุยที่ใช้งานได้จริง ลองใช้ได้ทันทีเลย",
+  "have2_t": "ตอบกลับเป็นภาษาอังกฤษ ภาษาไทย และภาษารัสเซีย",
+  "have4_t": "พนักงานยืนยันการจองและยอดชำระเงิน",
+  "have4_s": "ผู้ช่วย AI เขียน แล้วคนตรวจสอบครับ",
+  "have5_t": "คืนเงินเต็มจำนวนภายในช่วงทดลองใช้งาน 14 วัน",
+  "contact_h2": "เช้าเริ่มต้นที่นี่"
 }
 };
 
@@ -349,7 +397,7 @@ setLang(start);
     document.getElementById("sdp").textContent = d["sv" + i + "_d"];
     dlg.showModal();
   }
-  document.querySelectorAll("article.card[data-s]").forEach((c) => c.addEventListener("click", () => open(c.dataset.s)));
+  document.querySelectorAll("article[data-s]").forEach((c) => c.addEventListener("click", () => open(c.dataset.s)));
   document.getElementById("sdx").addEventListener("click", () => dlg.close());
   document.getElementById("sdc").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });

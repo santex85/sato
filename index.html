@@ -9,35 +9,47 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sato AI Studio — your guests write at night. We answer.">
 <meta property="og:description" content="An AI assistant for hotels in WhatsApp, LINE and on your website, in English, Thai and Russian.">
-<meta property="og:image" content="https://santex85.github.io/sato/assets/og.png">
+<meta property="og:image" content="https://santex85.github.io/sato/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://santex85.github.io/sato/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<div class="wrap bar">
-<a class="logo" href="#top"><img src="assets/logo-icon.svg" alt="" width="36" height="36"><span>Sato AI Studio</span></a>
+<div class="prog" aria-hidden="true"></div>
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 150 150" aria-hidden="true" focusable="false"><rect x="8" y="8" width="134" height="134" rx="38" fill="#F6EFE3"/><path d="M36 98c14-30 28-36 40-22s24 6 38-24" fill="none" stroke="#0F4C5C" stroke-width="11" stroke-linecap="round"/><path d="M36 112c14-30 28-36 40-22s24 6 38-24" fill="none" stroke="#E36F4C" stroke-width="7" stroke-linecap="round"/></svg>Sato AI Studio</a>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button><button type="button" data-l="th">ไทย</button></div>
-<a class="btn sm" href="#chat" data-k="nav_demo">Try the demo</a>
-</div>
-</header>
+<a class="btn sm navcta" href="#chat" data-k="nav_demo">Try the demo</a>
+</div></nav>
 
-<main id="top">
-<section class="hero">
-<div class="wrap hero-grid">
-<div>
-<p class="kick" data-k="hero_kicker">AI studio on Koh Samui</p>
+<header class="hero" id="top">
+<picture class="hero-bg">
+<source media="(max-width:620px)" srcset="img/hero-m-lamp.webp" width="800" height="878">
+<img src="img/hero-d-1920.webp" srcset="img/hero-d-1280.webp 1280w, img/hero-d-1920.webp 1920w" sizes="100vw" width="1920" height="1071" fetchpriority="high" decoding="async" alt="A brass lantern glowing on a wooden hotel counter at night, a phone and a key beside it, a crescent moon over a calm sea beyond the terrace">
+</picture>
+<div class="hero-shade" aria-hidden="true"></div><div class="dawn" aria-hidden="true"></div>
+<div class="wrap">
+<p class="kick"><i></i><span data-k="hero_kicker">AI studio on Koh Samui</span></p>
 <h1 data-k="hero_title">Your guests write at night. We answer.</h1>
 <p class="sub" data-k="hero_sub">An AI assistant for your hotel: it answers guests in WhatsApp, LINE and on your website, in English, Thai and Russian.</p>
-<div class="cta">
-<a class="btn" href="#chat" data-k="hero_demo">Try the demo</a>
-<a class="btn ghost" href="https://wa.me/61420145981" target="_blank" rel="noopener" data-k="hero_wa">Write on WhatsApp</a>
+<div class="cta"><a class="btn" href="#chat" data-k="hero_demo">Try the demo</a><a class="btn ghost" href="https://wa.me/61420145981" target="_blank" rel="noopener" data-k="hero_wa">Write on WhatsApp</a></div>
+<div class="clock" aria-hidden="true"><span class="pulse"></span><b>02:14</b><span data-k="hero_clock">WhatsApp · LINE · website</span></div>
+<p class="clockcap" data-k="hero_clock_cap">02:14 at night: a guest writes, the assistant answers</p>
 </div>
-</div>
+</header>
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 48" preserveAspectRatio="none" focusable="false"><path d="M0 24C100 4 200 4 300 24S500 44 600 24 800 4 900 24s200 20 300 0" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke"/></svg></div>
+
+<main>
+<section class="look" id="look">
+<div class="wrap">
+<span class="eyebrow rv" data-k="look_eyebrow">What it looks like</span>
+<h2 class="rv" data-k="look_title">A guest asks. The assistant answers from your facts.</h2>
+<div class="lookgrid">
+<div class="rv">
+<p class="democap" data-k="demo_cap">Demo chat: this is how the assistant would answer your guests.</p>
 <div class="chat" id="chat" role="region" aria-label="Demo chat">
 <div class="ch-top"><span class="dot" aria-hidden="true"></span><b>Demo</b><span data-k="chat_note">AI assistant. Your question is processed by AI services; we do not save the chat.</span></div>
 <div class="msgs" id="msgs" aria-live="polite"><div class="m b"><span data-k="chat_hi">Hi! I'm Sato, the AI assistant of Sato AI Studio. Ask me anything about the studio, in any language, and see how I could answer for your hotel, restaurant or business.</span></div></div>
@@ -45,53 +57,53 @@
 <form class="cform" id="cform"><input id="cin" maxlength="500" autocomplete="off" data-al="chat_label" aria-label="Your question" data-ph="chat_ph" placeholder="Type your question"><button type="submit" id="csend" class="btn" data-k="chat_send">Send</button></form>
 </div>
 </div>
-<svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 28c150-40 260-40 400-10s250 30 400 0 270-30 400 6v32H0z" fill="#0F4C5C"/></svg>
-</section>
-
-<section class="dark metrics" id="metrics">
-<div class="wrap">
-<h2 class="rv" data-k="m_title">The short version</h2>
-<ul class="mgrid">
-<li class="mcard rv"><p class="mv" data-k="m1_v">≈ 2 s</p><p class="mt" data-k="m1_t">typical time for our live demo to answer a question</p><p class="ms" data-k="m1_s">Measured 29.11.2026: median 1.8 s over 12 questions</p></li>
-<li class="mcard rv"><p class="mv" data-k="m2_v">EN · TH · RU</p><p class="mt" data-k="m2_t">The guest writes in their own language and gets the answer in it</p><p class="ms" data-k="m2_s">Languages of the guest assistant</p></li>
-<li class="mcard rv"><p class="mv" data-k="m3_v">14 days</p><p class="mt" data-k="m3_t">Pilot: 2,900 ฿ with set-up. If it does not suit you, we refund in full</p><p class="ms" data-k="m3_s">Our terms, see How it works</p></li>
-<li class="mcard rv"><p class="mv" data-k="m4_v">AI + people</p><p class="mt" data-k="m4_t">AI writes, people confirm: a person always handles booking and payment</p><p class="ms" data-k="m4_s">Our rule, see privacy policy, section 4</p></li>
-</ul>
-<p class="mnote rv" data-k="m_note">For the technically curious: 511 automated tests of the guest bot pass (run 29.11.2026). We publish quality figures only when they are measured the same way every time; the next set comes from our new test with simulated visitors.</p>
-</div>
-</section>
-
-<section id="how">
-<div class="wrap">
-<h2 class="rv" data-k="how_title">How it works</h2>
+<div>
 <ol class="steps">
-<li class="step rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="17" cy="17" r="10"/><path d="M25 25l10 10"/></svg><p class="n">01</p><h3 data-k="st1_t">Free check</h3><p data-k="st1_d">We look at your website and channels the way a guest does and send a short list of what we found.</p></li>
-<li class="step rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8h28v19H16l-8 7v-7H6z"/><path d="M13 15h14M13 21h8"/></svg><p class="n">02</p><h3 data-k="st2_t">Demo on your own data</h3><p data-k="st2_d">Before you pay anything, you try an assistant that answers from your own website.</p></li>
-<li class="step rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14"/><path d="M13 20.5l5 5 9-11"/></svg><p class="n">03</p><h3 data-k="st3_t">14-day pilot</h3><p data-k="st3_d">2,900 ฿ with set-up included. If it does not suit you, we refund in full.</p></li>
+<li class="rv"><h3 data-k="st1_t">Free check</h3><p data-k="st1_d">We look at your website and channels the way a guest does and send a short list of what we found.</p></li>
+<li class="rv"><h3 data-k="st2_t">Demo on your own data</h3><p data-k="st2_d">Before you pay anything, you try an assistant that answers from your own website.</p></li>
+<li class="rv"><h3 data-k="st3_t">14-day pilot</h3><p data-k="st3_d">2,900 ฿ with set-up included. If it does not suit you, we refund in full.</p></li>
 </ol>
 <p class="after rv" data-k="how_after">After that, 2,900 ฿ per month.</p>
+<figure class="lookpic rv"><picture><source media="(max-width:700px)" srcset="img/look-800.webp" width="800" height="597"><img src="img/look-1400.webp" width="1400" height="1045" loading="lazy" decoding="async" alt="An empty hotel reception counter at night: a warm lamp, a service bell and a phone lying face down, dark plants around"></picture></figure>
+</div>
+</div>
 </div>
 </section>
 
 <section class="svc" id="services">
 <div class="wrap">
+<span class="eyebrow rv" data-k="svc_eyebrow">Services and prices</span>
 <h2 class="rv" data-k="svc_title">What we do</h2>
-<div class="cards">
-<article class="card rv" data-s="1"><h3 data-k="sv1_t">Guest assistant</h3><p class="price" data-k="sv1_p">Pilot 14 days: 2,900 ฿, then 2,900 ฿ per month</p><p data-k="sv1_s">Answers guests in WhatsApp, LINE and on your website, day and night, and hands your team a ready request.</p><button type="button" class="btn ghost sm" data-s="1" data-k="det_btn">Details</button></article>
-<article class="card rv" data-s="2"><h3 data-k="sv2_t">Website fixes</h3><p class="price" data-k="sv2_p">3,000–8,000 ฿ one-off</p><p data-k="sv2_s">Speed, mobile layout, working booking buttons, security. A fixed price agreed in advance.</p><button type="button" class="btn ghost sm" data-s="2" data-k="det_btn">Details</button></article>
-<article class="card rv" data-s="3"><h3 data-k="sv3_t">Website care</h3><p class="price" data-k="sv3_p">2,000–4,000 ฿ per month</p><p data-k="sv3_s">Updates, backups, security checks and small changes, with a short report.</p><button type="button" class="btn ghost sm" data-s="3" data-k="det_btn">Details</button></article>
-<article class="card rv" data-s="4"><h3 data-k="sv4_t">Hotel website</h3><p class="price" data-k="sv4_p">15,000 ฿; with direct booking 25,000 ฿</p><p data-k="sv4_s">A fast website in English and Russian with a booking button, so more guests book with you directly.</p><button type="button" class="btn ghost sm" data-s="4" data-k="det_btn">Details</button></article>
-<article class="card rv" data-s="5"><h3 data-k="sv5_t">Content with AI</h3><p class="price" data-k="sv5_p">from 5,900 ฿ per month</p><p data-k="sv5_s">Posts and replies to reviews, written with AI and checked by a person.</p><button type="button" class="btn ghost sm" data-s="5" data-k="det_btn">Details</button></article>
-<article class="card rv" data-s="6"><h3 data-k="sv6_t">IT department by subscription</h3><p class="price" data-k="sv6_p">from 7,900 ฿ per month</p><p data-k="sv6_s">Remote support for your staff instead of hiring an IT manager.</p><button type="button" class="btn ghost sm" data-s="6" data-k="det_btn">Details</button></article>
-<article class="card rv" data-s="7"><h3 data-k="sv7_t">Custom assistants and agents</h3><p class="price" data-k="sv7_p">from 15,000 ฿ one-off set-up; price after a conversation</p><p data-k="sv7_s">AI agents and personal assistants for your own tasks, built to order.</p><button type="button" class="btn ghost sm" data-s="7" data-k="det_btn">Details</button></article>
+<div class="rows">
+      <article class="row feat rv" data-s="1"><span class="n">01</span><div><span class="tag" data-k="svc_tag">MAIN PRODUCT</span><h3 data-k="sv1_t">Guest assistant</h3></div><p data-k="sv1_s">Answers guests in WhatsApp, LINE and on your website, day and night, and hands your team a ready request.</p><div class="pr"><span data-k="sv1_p">Pilot 14 days: 2,900 ฿, then 2,900 ฿ per month</span><button type="button" class="btn ghost sm" data-k="det_btn">Details</button></div></article>
+      <article class="row rv" data-s="2"><span class="n">02</span><h3 data-k="sv2_t">Website fixes</h3><p data-k="sv2_s">Speed, mobile layout, working booking buttons, security. A fixed price agreed in advance.</p><div class="pr"><span data-k="sv2_p">3,000–8,000 ฿ one-off</span><button type="button" class="btn ghost sm" data-k="det_btn">Details</button></div></article>
+      <article class="row rv" data-s="3"><span class="n">03</span><h3 data-k="sv3_t">Website care</h3><p data-k="sv3_s">Updates, backups, security checks and small changes, with a short report.</p><div class="pr"><span data-k="sv3_p">2,000–4,000 ฿ per month</span><button type="button" class="btn ghost sm" data-k="det_btn">Details</button></div></article>
+      <article class="row rv" data-s="4"><span class="n">04</span><h3 data-k="sv4_t">Hotel website</h3><p data-k="sv4_s">A fast website in English and Russian with a booking button, so more guests book with you directly.</p><div class="pr"><span data-k="sv4_p">15,000 ฿; with direct booking 25,000 ฿</span><button type="button" class="btn ghost sm" data-k="det_btn">Details</button></div></article>
+      <article class="row rv" data-s="5"><span class="n">05</span><h3 data-k="sv5_t">Content with AI</h3><p data-k="sv5_s">Posts and replies to reviews, written with AI and checked by a person.</p><div class="pr"><span data-k="sv5_p">from 5,900 ฿ per month</span><button type="button" class="btn ghost sm" data-k="det_btn">Details</button></div></article>
+      <article class="row rv" data-s="6"><span class="n">06</span><h3 data-k="sv6_t">IT department by subscription</h3><p data-k="sv6_s">Remote support for your staff instead of hiring an IT manager.</p><div class="pr"><span data-k="sv6_p">from 7,900 ฿ per month</span><button type="button" class="btn ghost sm" data-k="det_btn">Details</button></div></article>
+      <article class="row rv" data-s="7"><span class="n">07</span><h3 data-k="sv7_t">Custom assistants and agents</h3><p data-k="sv7_s">AI agents and personal assistants for your own tasks, built to order.</p><div class="pr"><span data-k="sv7_p">from 15,000 ฿ one-off set-up; price after a conversation</span><button type="button" class="btn ghost sm" data-k="det_btn">Details</button></div></article>
 </div>
 </div>
 </section>
+<div class="moonrise" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/moon-band-m.webp" width="640" height="640"><img src="img/moon-band-1920.webp" width="1920" height="640" loading="lazy" decoding="async" alt=""></picture></div>
 
-<section class="dark about" id="about">
+<section class="honest" id="honest">
 <div class="wrap">
-<h2 class="rv" data-k="about_title">Honestly about us</h2>
-<p class="rv" data-k="about_d">We are a small studio on Koh Samui. Our founder is Alexander, a developer. Sato is the studio's AI assistant: it prepares demos and first replies, and always says it is an AI. We have no big case studies yet, so the 14-day pilot risks nothing for you: if it does not suit you, the payment is refunded in full.</p>
+<span class="eyebrow rv" data-k="about_title">Honestly about us</span>
+<h2 class="rv" data-k="honest_title">What we have. What we don't.</h2>
+<div class="hlayout">
+<div class="hphoto"><img src="img/window-light.webp" width="880" height="1092" loading="lazy" decoding="async" alt="Morning light from a window on a pale wall and a plain wooden table with a coffee cup and a closed notebook"></div>
+<div class="hgrid">
+<div class="hcard rv"><h3 data-k="have_title">We have</h3><ul>
+<li><span data-k="have1_t">A working demo chat you can try right now</span><small data-k="m1_s">Measured 29.11.2026: median 1.8 s over 12 questions</small></li>
+<li><span data-k="have2_t">Replies in English, Thai and Russian</span><small data-k="m2_t">The guest writes in their own language and gets the answer in it</small></li>
+<li><span data-k="have4_t">A person for booking and payment</span><small data-k="have4_s">AI writes, people confirm.</small></li>
+<li><span data-k="have5_t">A full refund during the 14-day pilot</span></li></ul>
+<p class="hmini" data-k="have_note">No paying clients yet; we show a working demo instead.</p></div>
+</div>
+</div>
+<p class="hnote rv" data-k="about_d">We are a small studio on Koh Samui. Our founder is Alexander, a developer. Sato is the studio's AI assistant: it prepares demos and first replies, and always says it is an AI. We have no big case studies yet, so the 14-day pilot risks nothing for you: if it does not suit you, the payment is refunded in full.</p>
+<p class="hnote rv" data-k="m_note">For the technically curious: 511 automated tests of the guest bot pass (run 29.11.2026). We publish quality figures only when they are measured the same way every time; the next set comes from our new test with simulated visitors.</p>
 </div>
 </section>
 
@@ -107,28 +119,27 @@
 </div>
 </section>
 
-<section class="dark contact" id="contact">
+<section class="contact" id="contact">
+<div class="sun" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/sunrise-m.webp" width="900" height="837"><img src="img/sunrise-1920.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture></div>
 <div class="wrap">
-<h2 class="rv" data-k="contact_title">Contact us</h2>
-<p class="rv" data-k="contact_d">Send us your website address — you'll get a free check and a demo on your own data within two working days.</p>
+<span class="eyebrow rv" data-k="contact_title">Contact us</span>
+<h2 class="rv" data-k="contact_h2">Morning starts here.</h2>
+<p class="lead rv" data-k="contact_d">Send us your website address — you'll get a free check and a demo on your own data within two working days.</p>
 <div class="cbtns rv">
 <a class="btn" href="https://wa.me/61420145981" target="_blank" rel="noopener" data-k="c_wa">WhatsApp</a>
 <a class="btn alt" href="https://line.me/R/ti/p/@809fhrze" target="_blank" rel="noopener"><span data-k="c_line">LINE</span>&nbsp;@809fhrze</a>
 <a class="btn alt" href="mailto:prenoagent@gmail.com?subject=Free%20check"><span><span data-k="c_mail">Email</span>:&nbsp;prenoagent@gmail.com</span></a>
 </div>
+<footer>
+<span data-k="foot_ai">Replies in the demo chat are written by AI.</span>
+<span><a href="privacy.html" data-k="foot_privacy">Privacy policy</a></span>
+<!-- Site version 1.0 · built 29.11.2026 -->
+</footer>
 </div>
 </section>
 </main>
 
 <dialog class="sd" id="sd" aria-labelledby="sdt"><button class="x" type="button" aria-label="Close" id="sdx" data-al="close_btn">&times;</button><h3 id="sdt"></h3><p class="price" id="sdv"></p><p id="sdp"></p><a class="btn" href="#contact" id="sdc" data-k="cta_contact">Write to us</a></dialog>
-
-<footer>
-<div class="wrap">
-<span data-k="foot_ai">Replies in the demo chat are written by AI.</span>
-<span><a href="privacy.html" data-k="foot_privacy">Privacy policy</a></span>
-<span class="ver" data-k="foot_ver">Site version 1.0 · built 29.11.2026</span>
-</div>
-</footer>
 <script src="app.js"></script>
 </body>
 </html>
