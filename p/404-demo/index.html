@@ -2,42 +2,75 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>404 - Page not found</title>
 <style>
-:root{--navy:#0e1724;--cream:#f4e9d0;--amber:#f2a93b;--teal:#0f6b6b}
+:root{--navy:#07101c;--cream:#f4e9d0;--amber:#f2a93b}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:radial-gradient(ellipse at 50% 70%,#17314a 0%,var(--navy) 62%);color:var(--cream);font-family:'Outfit','DM Sans',system-ui,Helvetica,Arial,sans-serif;display:grid;place-items:center;text-align:center;padding:24px}
-main{max-width:560px}
-svg{width:min(300px,70vw);height:auto;overflow:visible}
-.glow{transform-origin:50% 60%;animation:flicker 3.2s ease-in-out infinite}
-.halo{animation:halo 3.2s ease-in-out infinite}
-.num{font-weight:200;font-size:clamp(64px,16vw,120px);letter-spacing:.12em;margin:.1em 0 0;color:var(--cream)}
-.num span{color:var(--amber)}
-h1{font-weight:400;font-size:clamp(20px,4.6vw,28px);margin:.2em 0 .4em}
-p{opacity:.8;margin:0 0 1.6em;line-height:1.5}
-a.btn{display:inline-block;background:var(--amber);color:var(--navy);text-decoration:none;font-weight:600;padding:12px 26px;border-radius:999px;transition:transform .2s,box-shadow .2s}
-a.btn:hover,a.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(242,169,59,.35);outline:none}
-.moth{animation:moth 6s ease-in-out infinite;transform-origin:150px 80px}
-@keyframes flicker{0%,100%{transform:scale(1);opacity:1}30%{transform:scale(1.06);opacity:.9}55%{transform:scale(.97);opacity:1}75%{transform:scale(1.04);opacity:.92}}
-@keyframes halo{0%,100%{opacity:.55}50%{opacity:.85}}
-@keyframes moth{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(26px,-12px) rotate(14deg)}50%{transform:translate(-10px,-26px) rotate(-8deg)}75%{transform:translate(-30px,-6px) rotate(10deg)}100%{transform:translate(0,0) rotate(0)}}
-@media (prefers-reduced-motion:reduce){.glow,.halo,.moth{animation:none}}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--navy)}
+body{font-family:'Outfit','DM Sans',system-ui,Helvetica,Arial,sans-serif;color:var(--cream)}
+.scene{position:fixed;inset:0;background:var(--navy) url(img/bg.webp) center/cover no-repeat}
+.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 85%,transparent 30%,rgba(3,8,16,.55) 100%);pointer-events:none}
+.text{position:absolute;left:0;right:0;top:21vh;text-align:center;padding:0 20px;z-index:5}
+.num{font-weight:200;font-size:clamp(64px,15vw,150px);letter-spacing:.14em;margin:0;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.num span{color:var(--amber);text-shadow:0 0 28px rgba(242,169,59,.7)}
+h1{font-weight:400;font-size:clamp(18px,3.6vw,30px);margin:.3em 0 .35em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+p{margin:0 auto 1.3em;max-width:34em;opacity:.88;line-height:1.5;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+a.btn{display:inline-block;background:var(--amber);color:var(--navy);text-decoration:none;font-weight:600;padding:12px 28px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+a.btn:hover,a.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 28px rgba(242,169,59,.45);outline:2px solid var(--cream);outline-offset:3px}
+.lampbox{position:absolute;left:50%;bottom:7vh;width:min(38vh,60vw);aspect-ratio:1;transform:translateX(-50%);z-index:5}
+.lampbox img{position:absolute;inset:0;width:100%;height:100%}
+.glow{transform:scale(2.2);transform-origin:50% 36%;mix-blend-mode:screen;animation:flick 3.4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.8;transform:scale(2.2)}25%{opacity:1;transform:scale(2.35)}50%{opacity:.7;transform:scale(2.12)}78%{opacity:.95;transform:scale(2.3)}}
+.palms{position:absolute;left:-2%;right:-2%;bottom:-1px;width:104%;height:auto;max-height:27vh;object-fit:cover;object-position:bottom;-webkit-mask-image:linear-gradient(to top,#000 70%,transparent);mask-image:linear-gradient(to top,#000 70%,transparent);z-index:4;pointer-events:none;animation:sway 9s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-.4deg)}50%{transform:rotate(.5deg)}}
+.moth{position:absolute;width:min(19vh,120px);z-index:7;left:0;top:0;will-change:transform}
+.moth img{position:absolute;inset:0;width:100%}
+.moth .half{animation:flap .22s steps(1) infinite}
+.moth .open{animation:flap2 .22s steps(1) infinite}
+@keyframes flap{0%{opacity:0}50%{opacity:1}}
+@keyframes flap2{0%{opacity:1}50%{opacity:0}}
+.ff{position:absolute;width:min(5vh,32px);z-index:6;left:0;top:0;opacity:.9;will-change:transform}
+@media (prefers-reduced-motion:reduce){.glow,.palms,.moth .half,.moth .open{animation:none}.moth .half{opacity:0}}
 </style></head>
-<body><main>
-<svg viewBox="0 0 300 260" role="img" aria-label="A glowing lantern with a small moth, as if the page went looking for the light">
- <defs><radialGradient id="h" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#f2a93b" stop-opacity=".55"/><stop offset="1" stop-color="#f2a93b" stop-opacity="0"/></radialGradient>
- <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c2"/><stop offset=".6" stop-color="#f6b840"/><stop offset="1" stop-color="#d9791f"/></linearGradient></defs>
- <circle class="halo" cx="150" cy="140" r="120" fill="url(#h)"/>
- <path d="M112 62 C112 20 188 20 188 62" fill="none" stroke="#7fc9c9" stroke-width="5" stroke-linecap="round"/>
- <rect x="104" y="62" width="92" height="12" rx="5" fill="#0f6b6b"/>
- <path d="M110 74 L190 74 Q204 138 184 190 L116 190 Q96 138 110 74 Z" fill="url(#g)" class="glow"/>
- <path d="M150 168 C134 152 142 134 150 118 C158 134 166 152 150 168 Z" fill="#fff8e1" class="glow"/>
- <path d="M108 74 L112 190 M192 74 L188 190" stroke="#0b4f55" stroke-width="5" stroke-linecap="round" opacity=".8"/>
- <rect x="98" y="190" width="104" height="14" rx="6" fill="#0f6b6b"/>
- <rect x="60" y="212" width="180" height="6" rx="3" fill="#f4e9d0" opacity=".25"/>
- <g class="moth"><ellipse cx="150" cy="80" rx="3" ry="6" fill="#f4e9d0"/><path d="M150 80 q-14 -10 -18 2 q4 10 18 -2" fill="#f4e9d0" opacity=".85"/><path d="M150 80 q14 -10 18 2 q-4 10 -18 -2" fill="#f4e9d0" opacity=".85"/></g>
-</svg>
-<div class="num">4<span>0</span>4</div>
-<h1>This page wandered off in the dark</h1>
-<p>We looked everywhere, but it isn't here. The light is still on at the home page.</p>
-<a class="btn" href="/">Back to the light</a>
-</main></body></html>
+<body>
+<div class="scene" aria-hidden="true"></div>
+<main class="text">
+ <div class="num">4<span>0</span>4</div>
+ <h1>This page wandered off in the dark</h1>
+ <p>We looked all along the shore, but it isn't here. The lamp is still lit at the home page.</p>
+ <a class="btn" href="/">Back to the light</a>
+</main>
+<div class="lampbox" aria-hidden="true"><img class="glow" src="img/glow.webp" alt=""><img src="img/lamp.webp" alt=""></div>
+<img class="palms" src="img/palms.webp" alt="" aria-hidden="true">
+<div class="moth" id="m1" aria-hidden="true"><img class="open" src="img/moth-open.webp" alt=""><img class="half" src="img/moth-half.webp" alt=""></div>
+<div class="moth" id="m2" aria-hidden="true" style="width:min(12vh,78px)"><img class="open" src="img/moth-open.webp" alt=""><img class="half" src="img/moth-half.webp" alt=""></div>
+<img class="ff" id="f1" src="img/firefly.webp" alt="" aria-hidden="true">
+<img class="ff" id="f2" src="img/firefly.webp" alt="" aria-hidden="true">
+<img class="ff" id="f3" src="img/firefly.webp" alt="" aria-hidden="true">
+<script>
+(function(){
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var lb=document.querySelector('.lampbox');
+var m1=document.getElementById('m1'),m2=document.getElementById('m2');
+var ffs=[f1,f2,f3];
+function place(el,x,y,rot,w){el.style.transform='translate('+(x-w/2)+'px,'+(y-w/2)+'px) rotate('+rot+'deg)'}
+function frame(t){
+ t/=1000;
+ var r=lb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.30,R=r.width;
+ var w1=m1.offsetWidth,w2=m2.offsetWidth;
+ var x1=cx+Math.sin(t*.9)*R*.55+Math.sin(t*2.3)*R*.12,y1=cy+Math.cos(t*1.3)*R*.35+Math.sin(t*3.1)*R*.06;
+ place(m1,x1,y1,Math.cos(t*.9)*18,w1);
+ var x2=cx+Math.cos(t*.6+2)*R*.75,y2=cy-R*.1+Math.sin(t*.8+1)*R*.45;
+ place(m2,x2,y2,Math.sin(t*.6)*22,w2);
+ var W=innerWidth,H=innerHeight;
+ ffs.forEach(function(f,i){
+  var fx=W*(.18+.32*i)+Math.sin(t*.35+i*2)*W*.07+Math.sin(t*1.1+i)*14;
+  var fy=H*(.55+.1*i)+Math.cos(t*.5+i*3)*H*.07;
+  f.style.transform='translate('+fx+'px,'+fy+'px)';
+  f.style.opacity=.45+.5*Math.abs(Math.sin(t*.9+i*1.7));
+ });
+ if(!still)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+addEventListener('resize',function(){if(still)requestAnimationFrame(frame)});
+})();
+</script>
+</body></html>
