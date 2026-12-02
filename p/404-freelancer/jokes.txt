@@ -1,0 +1,8 @@
+1. "Find this page" project card, bid counter climbing, page hides in a fake moustache (CHOSEN).
+2. Missing-page milk carton / wanted poster.
+3. Page plays hide and seek under a bedsheet ghost.
+4. Detective freelancers with a corkboard and red string.
+5. Page applies for a job as itself and gets 0 bids ("rejected: overqualified" gag).
+Why #1: one idea (a lost page is just a job nobody can fill), instantly readable from the card UI, ties to the product (projects, bids) and to the Post a Project CTA, works in any language since the humour is in the picture and the counter, not wordplay.
+
+Round 2 (partner: more humour): the page escalates its disguise (moustache slips, glasses slide, then it hides behind a potted plant and is caught: alarm burst, a searcher's magnifier locks on), the bid counter jumps in steps with "New bid" chips, and one freelancer confidently bids on a cactus (extra line: "One is for a cactus."). Bid paddles with prices were dropped: prices drawn in the art would break the live-text rule.

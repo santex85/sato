@@ -13,7 +13,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, the pink-shirted searcher vanished into the pink stage and the headline had a coloured word; made the shirt white and set the head one colour */
 /* Hallmark · waive 80 · the page draws SVG characters · the brief asks for original vector work on this 404 page, and AI images are barred */
 :root{
-  --pink:#E60278;--pink-d:#C4026A;--gold:#E1B000;--yellow:#FFD747;--blue:#1772EB;--ink:#0e1724;--white:#fffcfd;--on-pink:#fffcfd;--bids:#C4026A;--dots:#ff6fb3;--font:Roboto,'Roboto Flex','Helvetica Neue',Arial,sans-serif;--skin1:#f1c27d;--hair1:#3b2a20;--skin2:#8d5524;--skin3:#ffdbac;--hair3:#a0522d;
+  --pink:#E60278;--pink-d:#C4026A;--gold:#E1B000;--yellow:#FFD747;--blue:#1772EB;--ink:#0e1724;--leaf:#2f9e4f;--leaf-d:#1f7a3a;--white:#fffcfd;--on-pink:#fffcfd;--bids:#C4026A;--dots:#ff6fb3;--font:Roboto,'Roboto Flex','Helvetica Neue',Arial,sans-serif;--skin1:#f1c27d;--hair1:#3b2a20;--skin2:#8d5524;--skin3:#ffdbac;--hair3:#a0522d;
   --bg:#f7f7f7;--surface:#fffcfd;--text:#0e1724;--muted:#4d525b;--line:#d9dce1;--link:#1257b8;
   --stage:#E60278;--edge:#0e1724;--sheet:#fffcfd;--hdr:#0e1724;
 }
@@ -58,7 +58,7 @@ h1 .n{display:block;font-size:2.4em;line-height:.9;letter-spacing:-.05em;margin-
 .stage .sheetsvg *{}
 .stage svg{position:absolute;display:block}
 .stage .confetti{inset:0;width:100%;height:100%}
-.sheetsvg{width:38%;left:61%;top:21%;z-index:1;overflow:visible!important}
+.sheetsvg{width:38%;left:57%;top:17%;z-index:1;overflow:visible!important}
 .card{position:absolute;z-index:2;left:5%;top:8%;width:60%;background:var(--surface);border:3px solid var(--edge);box-shadow:6px 6px 0 var(--edge);transform:rotate(-2.5deg);padding:3.4% 4% 3.6%;font-size:clamp(9px,2.45vw,13px);border-top:1em solid var(--blue);color:var(--text)}
 .card .tag{font-weight:500;font-size:.9em;color:var(--muted)}
 .card .t{font-weight:800;font-size:1.65em;line-height:1.15;margin:.2em 0 .5em}
@@ -66,7 +66,7 @@ h1 .n{display:block;font-size:2.4em;line-height:.9;letter-spacing:-.05em;margin-
 .card .row b{font-weight:700}
 .bids{font-variant-numeric:tabular-nums;color:var(--bids);font-weight:800;font-size:1.15em}
 .stat{display:inline-flex;align-items:center;gap:.4em}
-.crew{left:0;bottom:0;width:100%;z-index:3}
+.crew{overflow:visible;left:0;bottom:0;width:100%;z-index:3}
 @property --n{syntax:"<integer>";inherits:false;initial-value:128}
 .bids{--n:128;counter-reset:n var(--n)}
 .bids::after{content:counter(n)}
@@ -77,9 +77,17 @@ h1 .n{display:block;font-size:2.4em;line-height:.9;letter-spacing:-.05em;margin-
 }
 
 /* ---------- animation (CSS only) ---------- */
-@keyframes count{0%,6%{--n:0}58%,100%{--n:128}}
-@keyframes peek{0%,8%{transform:translateX(-30%)}16%,34%{transform:translateX(0)}38%,44%{transform:translateX(-34%)}52%,72%{transform:translateX(0)}76%,82%{transform:translateX(-34%)}90%,100%{transform:translateX(0)}}
-@keyframes pup{0%,12%{transform:translateX(0)}20%,28%{transform:translateX(-3px)}32%,50%{transform:translateX(3px)}56%,100%{transform:translateX(0)}}
+@keyframes count{0%,4%{--n:0}9%{--n:7}16%,20%{--n:19}27%,33%{--n:44}42%,50%{--n:97}58%,100%{--n:128}}
+@keyframes peek{0%,2%{transform:translate(-18%,0)}9%,24%{transform:translate(0,0)}28%,33%{transform:translate(-34%,0)}39%,52%{transform:translate(0,0)}60%{transform:translate(0,3%)}66%,88%{transform:translate(0,9%)}95%,100%{transform:translate(-30%,9%)}}
+@keyframes pup{0%,8%{transform:translateX(0)}14%,20%{transform:translateX(-3px)}26%,36%{transform:translateX(3px)}44%,60%{transform:translateX(0)}66%,88%{transform:translate(3px,-2px)}100%{transform:translateX(0)}}
+@keyframes stache{0%,40%{transform:rotate(0)}48%{transform:rotate(-12deg) translateY(3px)}56%{transform:rotate(-6deg) translateY(2px)}64%,90%{transform:rotate(-26deg) translateY(10px)}100%{transform:rotate(0)}}
+@keyframes glasses{0%,42%{transform:translateY(0)}54%,90%{transform:translateY(11px)}100%{transform:translateY(0)}}
+@keyframes lock{0%,55%{transform:rotate(-18deg)}62%,90%{transform:rotate(24deg)}98%,100%{transform:rotate(-18deg)}}
+@keyframes alert{0%,60%{transform:scale(0);opacity:0}65%{transform:scale(1.25);opacity:1}69%,90%{transform:scale(1);opacity:1}96%,100%{transform:scale(0);opacity:0}}
+@keyframes shake{0%,64%{transform:translateX(0)}66%{transform:translateX(-2px)}68%{transform:translateX(2px)}70%{transform:translateX(-2px)}72%,100%{transform:translateX(0)}}
+@keyframes chip{0%,6%{transform:scale(.5);opacity:0}9%{transform:scale(1.1);opacity:1}12%,16%{transform:scale(1);opacity:1}19%,26%{transform:scale(.5);opacity:0}28%{transform:scale(1.1);opacity:1}31%,36%{transform:scale(1);opacity:1}39%,44%{transform:scale(.5);opacity:0}46%{transform:scale(1.1);opacity:1}49%,54%{transform:scale(1);opacity:1}57%,60%{transform:scale(.5);opacity:0}62%{transform:scale(1.1);opacity:1}66%,92%{transform:scale(1);opacity:1}97%,100%{transform:scale(.5);opacity:0}}
+@keyframes cactus{0%,100%{transform:rotate(8deg)}50%{transform:rotate(14deg)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 @keyframes sweep{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(22deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes coin{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateY(-120px) scale(1);opacity:0}}
@@ -87,7 +95,13 @@ h1 .n{display:block;font-size:2.4em;line-height:.9;letter-spacing:-.05em;margin-
 .bids{animation:count 11s linear infinite}
 .sheet{animation:peek 11s ease-in-out infinite}
 .pupil{animation:pup 11s ease-in-out infinite}
-.mag{transform-box:fill-box;transform-origin:0% 100%;animation:sweep 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.mag{transform-box:fill-box;transform-origin:0% 100%;animation:var(--an,sweep) var(--dur,2.6s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.stache{transform-box:fill-box;transform-origin:100% 0%;animation:stache 11s ease-in-out infinite}
+.glasses{animation:glasses 11s ease-in-out infinite}
+.alert{transform-box:fill-box;transform-origin:50% 100%;animation:alert 11s ease-in-out infinite}
+.plant{transform-box:fill-box;transform-origin:50% 100%;animation:shake 11s linear infinite}
+.leaves{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
+.chip{position:absolute;z-index:4;left:27%;top:55%;background:var(--yellow);color:var(--ink);border:3px solid var(--edge);box-shadow:4px 4px 0 var(--edge);padding:4px 12px;font-weight:700;font-size:clamp(11px,2.4vw,14px);transform-origin:20% 100%;animation:chip 11s ease-in-out infinite}
 .body{animation:bob 1.8s ease-in-out infinite;animation-delay:var(--d,0s)}
 .coin{transform-box:fill-box;transform-origin:center;animation:coin 3.4s ease-out infinite;animation-delay:var(--d,0s);opacity:.9}
 .card{animation:bump 11s ease-in-out infinite}
@@ -108,7 +122,7 @@ h1 .n{display:block;font-size:2.4em;line-height:.9;letter-spacing:-.05em;margin-
 <main>
   <div class="copy">
         <h1><span class="n">404</span>We couldn&rsquo;t find that page.</h1>
-    <p class="lead">So we posted it as a project, and the bids are already coming in.</p>
+    <p class="lead">So we posted it as a project, and the bids are already coming in. One is for a cactus.</p>
     <a class="cta" href="https://www.freelancer.com/post-project">Post a Project</a>
     <nav aria-label="More ways forward">
       <ul class="links">
@@ -133,16 +147,17 @@ h1 .n{display:block;font-size:2.4em;line-height:.9;letter-spacing:-.05em;margin-
           <path d="M132 10v48h48" fill="#e3e6ea" stroke="#0e1724" stroke-width="5" stroke-linejoin="round"/>
           <path d="M44 84h60M44 98h40" stroke="#bec0c2" stroke-width="5" stroke-linecap="round"/>
           <!-- disguise: glasses, nose, moustache -->
-          <g stroke="#0e1724" stroke-width="5" fill="#fff">
+          <g class="glasses"><g stroke="#0e1724" stroke-width="5" fill="#fff">
             <circle cx="64" cy="148" r="22"/><circle cx="124" cy="148" r="22"/>
             <path d="M86 146q9-7 16 0" fill="none"/>
-          </g>
+          </g></g>
           <g fill="#0e1724"><circle class="pupil" cx="64" cy="150" r="7"/><circle class="pupil" cx="124" cy="150" r="7"/></g>
-          <path d="M82 182q12-8 12 4 0 8 12 0 0-12 12-4 0 18-24 18t-12-18z" fill="#0e1724" transform="translate(-2 4)"/>
+          <g class="stache"><path d="M82 182q12-8 12 4 0 8 12 0 0-12 12-4 0 18-24 18t-12-18z" fill="#0e1724" transform="translate(-2 4)"/></g>
           <path d="M70 222q24 16 52 0" stroke="#E60278" stroke-width="6" fill="none" stroke-linecap="round"/>
         </g>
       </svg>
 
+      <div class="chip" aria-hidden="true">New bid</div>
       <div class="card" aria-hidden="true">
         <div class="tag">New project</div>
         <div class="t">Find this page</div>
@@ -169,15 +184,36 @@ h1 .n{display:block;font-size:2.4em;line-height:.9;letter-spacing:-.05em;margin-
           </symbol>
           <symbol id="c" viewBox="0 0 24 24" overflow="visible"><circle cx="12" cy="12" r="11" fill="#FFD747" stroke="#E1B000" stroke-width="2.5"/><path d="M7 12h10M12 7v10" stroke="#E1B000" stroke-width="2.5" stroke-linecap="round"/></symbol>
         </defs>
-        <use class="coin" href="#c" x="70" y="70" width="24" height="24" style="--d:.2s"/>
-        <use class="coin" href="#c" x="250" y="76" width="24" height="24" style="--d:1.3s"/>
-        <use class="coin" href="#c" x="410" y="70" width="24" height="24" style="--d:2.2s"/>
-        <use href="#p" x="22" y="0" width="120" height="160" style="--shirt:var(--blue);--skin:var(--skin1);--hair:var(--hair1);--d:0s"/>
-        <use href="#p" x="200" y="6" width="120" height="160" style="--shirt:var(--white);--skin:var(--skin2);--hair:var(--ink);--d:.6s"/>
-        <use href="#p" x="378" y="0" width="120" height="160" style="--shirt:var(--gold);--skin:var(--skin3);--hair:var(--hair3);--d:1.2s"/>
+        <use class="coin" href="#c" x="20" y="70" width="24" height="24" style="--d:.2s"/>
+        <use class="coin" href="#c" x="140" y="76" width="24" height="24" style="--d:1.3s"/>
+        <!-- the wrong target: a cactus, and a coin over it -->
+        <g transform="translate(-62 0)">
+          <path d="M392 160v-14h34v14z" fill="#E1B000" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M401 146v-62a8 8 0 0 1 16 0v62z" fill="var(--leaf)" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M401 120h-12a6 6 0 0 1-6-6V98a6 6 0 0 1 12 0v10h6" fill="var(--leaf)" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="409" cy="76" r="6" fill="#E60278" stroke="#0e1724" stroke-width="3"/>
+          <use class="coin" href="#c" x="397" y="36" width="24" height="24" style="--d:0s;animation-name:bob;animation-duration:1.6s;animation-iteration-count:infinite;opacity:1"/>
+        </g>
+        <use href="#p" x="-10" y="0" width="120" height="160" style="--shirt:var(--blue);--skin:var(--skin1);--hair:var(--hair1);--d:0s"/>
+        <use href="#p" x="95" y="6" width="120" height="160" style="--shirt:var(--white);--skin:var(--skin2);--hair:var(--ink);--d:.6s;--an:lock;--dur:11s"/>
+        <use href="#p" x="200" y="0" width="120" height="160" style="--shirt:var(--gold);--skin:var(--skin3);--hair:var(--hair3);--d:1.2s;--an:cactus;--dur:2.6s"/>
+        <!-- the second disguise: a potted plant, with a page inside -->
+        <g transform="translate(-52 0)"><g class="plant">
+          <path d="M446 160l4-30h44l4 30z" fill="#E60278" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
+          <g class="leaves">
+            <path d="M472 132C440 130 430 96 442 70c18 8 30 30 30 62z" fill="var(--leaf)" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M472 132C504 130 514 96 502 70c-18 8-30 30-30 62z" fill="var(--leaf)" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M472 132c-14-24-12-60 0-84 12 24 14 60 0 84z" fill="var(--leaf-d)" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+        </g></g>
+        <!-- caught: alarm burst over the plant -->
+        <g transform="translate(24 -56)"><g class="alert">
+          <path d="M472 -2l7 12 13-6-3 14 14 2-11 9 9 11-14 0 1 14-12-8-8 12-4-14-14 4 6-13-13-6 14-6-4-14 13 6z" transform="translate(0 18) scale(.8)" fill="#FFD747" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="469" y="14" width="5" height="16" rx="2" fill="#0e1724"/><circle cx="471.5" cy="36" r="3" fill="#0e1724"/>
+        </g></g>
       </svg>
     </div>
-    <figcaption class="sr">Illustration: a sheet of paper in glasses and a fake moustache peeks out from behind a project listing titled &ldquo;Find this page&rdquo;, while three freelancers with magnifying glasses search for it and the bid counter climbs.</figcaption>
+    <figcaption class="sr">Illustration: a sheet of paper in glasses and a fake moustache peeks out from behind a project listing titled &ldquo;Find this page&rdquo;, while three freelancers with magnifying glasses search for it and the bid counter climbs. Its moustache slips, it hides in a potted plant and gets caught, and one freelancer bids on a cactus instead.</figcaption>
   </figure>
 </main>
 </body>
