@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 - Page not found</title>
+<style>
+:root{--navy:#0e1724;--cream:#f4e9d0;--amber:#f2a93b;--teal:#0f6b6b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 70%,#17314a 0%,var(--navy) 62%);color:var(--cream);font-family:'Outfit','DM Sans',system-ui,Helvetica,Arial,sans-serif;display:grid;place-items:center;text-align:center;padding:24px}
+main{max-width:560px}
+svg{width:min(300px,70vw);height:auto;overflow:visible}
+.glow{transform-origin:50% 60%;animation:flicker 3.2s ease-in-out infinite}
+.halo{animation:halo 3.2s ease-in-out infinite}
+.num{font-weight:200;font-size:clamp(64px,16vw,120px);letter-spacing:.12em;margin:.1em 0 0;color:var(--cream)}
+.num span{color:var(--amber)}
+h1{font-weight:400;font-size:clamp(20px,4.6vw,28px);margin:.2em 0 .4em}
+p{opacity:.8;margin:0 0 1.6em;line-height:1.5}
+a.btn{display:inline-block;background:var(--amber);color:var(--navy);text-decoration:none;font-weight:600;padding:12px 26px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+a.btn:hover,a.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(242,169,59,.35);outline:none}
+.moth{animation:moth 6s ease-in-out infinite;transform-origin:150px 80px}
+@keyframes flicker{0%,100%{transform:scale(1);opacity:1}30%{transform:scale(1.06);opacity:.9}55%{transform:scale(.97);opacity:1}75%{transform:scale(1.04);opacity:.92}}
+@keyframes halo{0%,100%{opacity:.55}50%{opacity:.85}}
+@keyframes moth{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(26px,-12px) rotate(14deg)}50%{transform:translate(-10px,-26px) rotate(-8deg)}75%{transform:translate(-30px,-6px) rotate(10deg)}100%{transform:translate(0,0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.glow,.halo,.moth{animation:none}}
+</style></head>
+<body><main>
+<svg viewBox="0 0 300 260" role="img" aria-label="A glowing lantern with a small moth, as if the page went looking for the light">
+ <defs><radialGradient id="h" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#f2a93b" stop-opacity=".55"/><stop offset="1" stop-color="#f2a93b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c2"/><stop offset=".6" stop-color="#f6b840"/><stop offset="1" stop-color="#d9791f"/></linearGradient></defs>
+ <circle class="halo" cx="150" cy="140" r="120" fill="url(#h)"/>
+ <path d="M112 62 C112 20 188 20 188 62" fill="none" stroke="#7fc9c9" stroke-width="5" stroke-linecap="round"/>
+ <rect x="104" y="62" width="92" height="12" rx="5" fill="#0f6b6b"/>
+ <path d="M110 74 L190 74 Q204 138 184 190 L116 190 Q96 138 110 74 Z" fill="url(#g)" class="glow"/>
+ <path d="M150 168 C134 152 142 134 150 118 C158 134 166 152 150 168 Z" fill="#fff8e1" class="glow"/>
+ <path d="M108 74 L112 190 M192 74 L188 190" stroke="#0b4f55" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+ <rect x="98" y="190" width="104" height="14" rx="6" fill="#0f6b6b"/>
+ <rect x="60" y="212" width="180" height="6" rx="3" fill="#f4e9d0" opacity=".25"/>
+ <g class="moth"><ellipse cx="150" cy="80" rx="3" ry="6" fill="#f4e9d0"/><path d="M150 80 q-14 -10 -18 2 q4 10 18 -2" fill="#f4e9d0" opacity=".85"/><path d="M150 80 q14 -10 18 2 q-4 10 -18 -2" fill="#f4e9d0" opacity=".85"/></g>
+</svg>
+<div class="num">4<span>0</span>4</div>
+<h1>This page wandered off in the dark</h1>
+<p>We looked everywhere, but it isn't here. The light is still on at the home page.</p>
+<a class="btn" href="/">Back to the light</a>
+</main></body></html>
