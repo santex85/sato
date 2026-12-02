@@ -8,7 +8,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--navy)}
 body{font-family:'Outfit','DM Sans',system-ui,Helvetica,Arial,sans-serif;color:var(--cream)}
 .scene{position:fixed;inset:0;background:var(--navy) url(img/bg.webp) center/cover no-repeat}
 .scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 85%,transparent 30%,rgba(3,8,16,.55) 100%);pointer-events:none}
-.text{position:absolute;left:0;right:0;top:16vh;text-align:center;padding:0 20px;z-index:5}
+.text{position:absolute;left:0;right:0;top:21vh;text-align:center;padding:0 20px;z-index:5}
 .num{font-weight:200;font-size:clamp(64px,15vw,150px);letter-spacing:.14em;margin:0;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .num span{color:var(--amber);text-shadow:0 0 28px rgba(242,169,59,.7)}
 h1{font-weight:400;font-size:clamp(18px,3.6vw,30px);margin:.3em 0 .35em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
@@ -21,7 +21,7 @@ a.btn:hover,a.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 28px
 @keyframes flick{0%,100%{opacity:.8;transform:scale(2.2)}25%{opacity:1;transform:scale(2.35)}50%{opacity:.7;transform:scale(2.12)}78%{opacity:.95;transform:scale(2.3)}}
 .palms{position:absolute;left:-2%;right:-2%;bottom:-1px;width:104%;height:auto;max-height:27vh;object-fit:cover;object-position:bottom;-webkit-mask-image:linear-gradient(to top,#000 70%,transparent);mask-image:linear-gradient(to top,#000 70%,transparent);z-index:4;pointer-events:none;animation:sway 9s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes sway{0%,100%{transform:rotate(-.4deg)}50%{transform:rotate(.5deg)}}
-.moth{position:absolute;width:min(14vh,92px);z-index:7;left:0;top:0;will-change:transform}
+.moth{position:absolute;width:min(19vh,120px);z-index:7;left:0;top:0;will-change:transform}
 .moth img{position:absolute;inset:0;width:100%}
 .moth .half{animation:flap .22s steps(1) infinite}
 .moth .open{animation:flap2 .22s steps(1) infinite}
@@ -41,7 +41,7 @@ a.btn:hover,a.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 28px
 <div class="lampbox" aria-hidden="true"><img class="glow" src="img/glow.webp" alt=""><img src="img/lamp.webp" alt=""></div>
 <img class="palms" src="img/palms.webp" alt="" aria-hidden="true">
 <div class="moth" id="m1" aria-hidden="true"><img class="open" src="img/moth-open.webp" alt=""><img class="half" src="img/moth-half.webp" alt=""></div>
-<div class="moth" id="m2" aria-hidden="true" style="width:min(9vh,60px)"><img class="open" src="img/moth-open.webp" alt=""><img class="half" src="img/moth-half.webp" alt=""></div>
+<div class="moth" id="m2" aria-hidden="true" style="width:min(12vh,78px)"><img class="open" src="img/moth-open.webp" alt=""><img class="half" src="img/moth-half.webp" alt=""></div>
 <img class="ff" id="f1" src="img/firefly.webp" alt="" aria-hidden="true">
 <img class="ff" id="f2" src="img/firefly.webp" alt="" aria-hidden="true">
 <img class="ff" id="f3" src="img/firefly.webp" alt="" aria-hidden="true">
