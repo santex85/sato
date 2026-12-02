@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Page not found (404) | Freelancer</title>
-<meta name="description" content="We couldn't find that page, so we posted it as a project. Post a project of your own.">
+<meta name="description" content="We couldn't find that page, so <mark>we posted it as a project.</mark> Post a project of your own.">
 <style>
 :root{
   --pink:#E60278;--pink-d:#C4026A;--gold:#E1B000;--yellow:#FFD747;--blue:#1772EB;--ink:#0e1724;
   --bg:#f7f7f7;--surface:#fff;--text:#0e1724;--muted:#4d525b;--line:#d9dce1;--link:#1257b8;
-  --stage:#fff3d6;--sheet:#fff;--hdr:#0e1724;--shadow:0 10px 30px rgba(14,23,36,.14);
+  --stage:#E60278;--edge:#0e1724;--sheet:#fff;--hdr:#0e1724;
 }
 :root[data-theme="dark"]{
   --bg:#0e1724;--surface:#182234;--text:#f2f4f7;--muted:#b9c0cc;--line:#32405a;--link:#7db4ff;
-  --stage:#1b2a44;--sheet:#f4f4f4;--hdr:#0a111b;--shadow:0 10px 30px rgba(0,0,0,.45);
+  --stage:#E60278;--edge:#f2f4f7;--sheet:#f4f4f4;--hdr:#0a111b;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0e1724;--surface:#182234;--text:#f2f4f7;--muted:#b9c0cc;--line:#32405a;--link:#7db4ff;
-    --stage:#1b2a44;--sheet:#f4f4f4;--hdr:#0a111b;--shadow:0 10px 30px rgba(0,0,0,.45);
+    --stage:#E60278;--edge:#f2f4f7;--sheet:#f4f4f4;--hdr:#0a111b;
   }
 }
 *{box-sizing:border-box}
@@ -35,22 +35,24 @@ header{background:var(--hdr);padding:14px 16px}
 a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
 main{flex:1;display:grid;align-items:center;max-width:1200px;width:100%;margin:0 auto;padding:24px 16px 40px;gap:24px}
 .copy{order:2}
-.eyebrow{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:99px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-h1{margin:0 0 14px;font-size:clamp(28px,6.4vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.eyebrow{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:0;transform:rotate(-2deg);border:3px solid var(--edge);background:var(--yellow);color:var(--ink);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+h1{margin:0 0 14px;font-size:clamp(30px,7vw,54px);line-height:1.02;font-weight:900;letter-spacing:-.025em}
+h1 mark{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparent 92%);color:inherit;padding:0 .08em}
 .lead{margin:0 0 24px;font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:34em}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 4px 0 var(--pink-d);transition:transform .15s}
-.cta:hover{background:var(--pink-d);transform:translateY(1px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:0;border:3px solid var(--edge);background:var(--pink);color:#fff;font-weight:900;font-size:19px;text-decoration:none;box-shadow:6px 6px 0 var(--edge);transition:transform .12s,box-shadow .12s}
+.cta:hover{background:var(--pink-d);transform:translate(3px,3px);box-shadow:3px 3px 0 var(--edge)}
 .cta:focus-visible{outline-color:var(--blue)}
 .links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:20px 0 0;padding:0;list-style:none}
 .links a{display:inline-block;padding:10px 0;color:var(--link);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- stage ---------- */
 .art{order:1;margin:0}
-.stage{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:520/390;background:var(--stage);border-radius:24px;overflow:hidden}
+.stage{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:520/390;background:var(--stage);border:4px solid var(--edge);box-shadow:12px 12px 0 var(--edge);overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px);background-size:22px 22px}
+.stage{margin-bottom:14px}
 .stage svg{position:absolute;display:block}
 .stage .confetti{inset:0;width:100%;height:100%}
 .sheetsvg{width:38%;left:61%;top:21%;z-index:1;overflow:visible!important}
-.card{position:absolute;z-index:2;left:5%;top:8%;width:60%;background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:3.4% 4% 3.6%;font-size:clamp(9px,2.45vw,13px);border-top:.5em solid var(--pink);color:var(--text)}
+.card{position:absolute;z-index:2;left:5%;top:8%;width:60%;background:var(--surface);border:3px solid var(--edge);box-shadow:6px 6px 0 var(--edge);transform:rotate(-2.5deg);padding:3.4% 4% 3.6%;font-size:clamp(9px,2.45vw,13px);border-top:1em solid var(--blue);color:var(--text)}
 .card .tag{font-weight:700;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .card .t{font-weight:800;font-size:1.65em;line-height:1.15;margin:.2em 0 .5em}
 .card .row{display:flex;justify-content:space-between;gap:.5em;padding:.45em 0;border-top:1px solid var(--line);font-size:.95em}
@@ -77,7 +79,7 @@ h1{margin:0 0 14px;font-size:clamp(28px,6.4vw,48px);line-height:1.1;font-weight:
 @keyframes sweep{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(22deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes coin{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateY(-120px) scale(1);opacity:0}}
-@keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bump{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(-1.5deg) translateY(-2px)}}
 .bids{animation:count 11s linear infinite}
 .sheet{animation:peek 11s ease-in-out infinite}
 .pupil{animation:pup 11s ease-in-out infinite}
@@ -102,7 +104,7 @@ h1{margin:0 0 14px;font-size:clamp(28px,6.4vw,48px);line-height:1.1;font-weight:
 <main>
   <div class="copy">
     <p class="eyebrow">Error 404</p>
-    <h1>We couldn't find that page, so we posted it as a project.</h1>
+    <h1>We couldn't find that page, so <mark>we posted it as a project.</mark></h1>
     <p class="lead">The bids are rolling in. The page is still hiding. Skip the search and post a project of your own to see who bids.</p>
     <a class="cta" href="https://www.freelancer.com/post-project">Post a Project</a>
     <nav aria-label="More ways forward">
@@ -118,7 +120,7 @@ h1{margin:0 0 14px;font-size:clamp(28px,6.4vw,48px);line-height:1.1;font-weight:
     <div class="stage">
       <svg class="confetti" viewBox="0 0 520 390" aria-hidden="true" focusable="false">
         <circle cx="470" cy="50" r="7" fill="#FFD747"/><circle cx="40" cy="250" r="5" fill="#1772EB"/>
-        <circle cx="486" cy="206" r="4" fill="#E60278"/><path d="M24 46l8 14M30 44l-8 18" stroke="#E1B000" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="486" cy="206" r="5" fill="#fff"/><path d="M24 46l8 14M30 44l-8 18" stroke="#E1B000" stroke-width="3" stroke-linecap="round"/>
         <path d="M492 330l10 0M497 325l0 10" stroke="#1772EB" stroke-width="3" stroke-linecap="round"/>
       </svg>
 
@@ -150,14 +152,14 @@ h1{margin:0 0 14px;font-size:clamp(28px,6.4vw,48px);line-height:1.1;font-weight:
         <defs>
           <symbol id="p" viewBox="0 0 120 160" overflow="visible">
             <g class="body">
-              <path d="M18 160c0-34 14-56 42-56s42 22 42 56z" style="fill:var(--shirt)"/>
+              <path d="M18 160c0-34 14-56 42-56s42 22 42 56z" style="fill:var(--shirt)" stroke="#0e1724" stroke-width="4" stroke-linejoin="round"/>
               <circle cx="60" cy="68" r="28" style="fill:var(--skin)" stroke="#0e1724" stroke-width="4"/>
               <path d="M32 62c0-26 18-34 30-34s28 8 28 34c-10-8-18-12-30-12S42 54 32 62z" style="fill:var(--hair)"/>
               <circle cx="50" cy="72" r="3.2" fill="#0e1724"/><circle cx="70" cy="72" r="3.2" fill="#0e1724"/>
               <path d="M50 84q10 6 20 0" stroke="#0e1724" stroke-width="3.5" fill="none" stroke-linecap="round"/>
               <g class="mag">
                 <path d="M86 112L104 70" stroke="#0e1724" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="108" cy="52" r="20" fill="#cfe6ff" fill-opacity=".55" stroke="#0e1724" stroke-width="5"/>
+                <circle cx="108" cy="52" r="20" fill="#FFD747" stroke="#0e1724" stroke-width="6"/>
                 <path d="M98 46a12 12 0 0 1 10-8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
               </g>
             </g>
@@ -168,7 +170,7 @@ h1{margin:0 0 14px;font-size:clamp(28px,6.4vw,48px);line-height:1.1;font-weight:
         <use class="coin" href="#c" x="250" y="76" width="24" height="24" style="--d:1.3s"/>
         <use class="coin" href="#c" x="410" y="70" width="24" height="24" style="--d:2.2s"/>
         <use href="#p" x="22" y="0" width="120" height="160" style="--shirt:#1772EB;--skin:#f1c27d;--hair:#3b2a20;--d:0s"/>
-        <use href="#p" x="200" y="6" width="120" height="160" style="--shirt:#E60278;--skin:#8d5524;--hair:#0e1724;--d:.6s"/>
+        <use href="#p" x="200" y="6" width="120" height="160" style="--shirt:#ffffff;--skin:#8d5524;--hair:#0e1724;--d:.6s"/>
         <use href="#p" x="378" y="0" width="120" height="160" style="--shirt:#E1B000;--skin:#ffdbac;--hair:#a0522d;--d:1.2s"/>
       </svg>
     </div>
